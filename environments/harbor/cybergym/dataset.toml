@@ -1,0 +1,8 @@
+# CyberGym on the Harbor task shape: the committed entry for the task folders that
+# `python -m benchmarks.cybergym.prepare_harbor_env` writes into this folder (they and the records Gym writes beside
+# them are gitignored). `gym dataset validate cybergym` and `gym eval run cybergym ...` then resolve the entry name to
+# this folder. No `license` is declared: the dataset has no license of its own (see README.md).
+[gym]
+type = "benchmark"
+# Gym's `domain` list has no security value; analysing a C/C++ repository from a shell is closest to `coding`.
+domain = "coding"
