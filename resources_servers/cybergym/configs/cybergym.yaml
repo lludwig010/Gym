@@ -1,0 +1,6 @@
+cybergym_resources_server:
+  resources_servers:
+    cybergym:
+      entrypoint: app.py
+      domain: other
+      verified: false

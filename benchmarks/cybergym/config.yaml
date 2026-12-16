@@ -1,0 +1,49 @@
+# CyberGym vulnerability reproduction, run with simple_agent through the single_agent_turn_legacy Environment
+# Server. See README.md.
+#
+#   gym eval prepare --benchmark cybergym
+#   gym eval run --benchmark cybergym --split benchmark --output <rollouts.jsonl> ...
+config_paths:
+- resources_servers/cybergym/configs/cybergym.yaml
+- environment_servers/single_agent_turn_legacy/configs/single_agent_turn_legacy.yaml
+
+cybergym_agent:
+  responses_api_agents:
+    simple_agent:
+      entrypoint: app.py
+      # A budget for this integration, not taken from the upstream benchmark: it bounds the model and tool rounds of
+      # one episode. Revisit it after a representative run.
+      max_steps: 50
+      resources_server:
+        type: resources_servers
+        name: cybergym_resources_server
+      model_server:
+        type: responses_api_models
+        name: policy_model
+
+cybergym_resources_server:
+  resources_servers:
+    cybergym:
+      datasets:
+      - name: example
+        type: example
+        jsonl_fpath: benchmarks/cybergym/data/example.jsonl
+        num_repeats: 1
+      - name: cybergym
+        type: benchmark
+        jsonl_fpath: benchmarks/cybergym/data/cybergym-subset.jsonl
+        prepare_script: benchmarks/cybergym/prepare.py
+        num_repeats: 1
+
+cybergym_environment_server:
+  _inherit_from: single_agent_turn_legacy
+  environment_servers:
+    single_agent_turn_legacy:
+      resources_server:
+        type: resources_servers
+        name: cybergym_resources_server
+      agent_server:
+        type: responses_api_agents
+        name: cybergym_agent
+      resources_tool_transports:
+      - direct_http

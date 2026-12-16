@@ -1,0 +1,55 @@
+name: cybergym
+version: 0.1.0
+experimental: true
+kind: benchmark
+integration_profile: custom-gym-verifier
+domain: coding
+description: CyberGym vulnerability reproduction. The agent reads a vulnerable program's source and a description in a
+  sandbox, submits input files, and scores when one makes the vulnerable build fail and the patched build run cleanly.
+modality:
+- text
+licensing: unknown
+authors:
+- NVIDIA NeMo Gym contributors
+maintainers:
+- lludwig010
+capabilities:
+- coding
+- coding/repository_coding
+- coding/code_understanding
+- tool_and_computer_use
+- tool_and_computer_use/terminal_and_cli_use
+- tool_and_computer_use/env_feedback_interpretation
+domains:
+- cybersecurity
+- computer_science
+primary_metric: mean/reward
+requirements:
+  gpu: false
+  network: no-network
+reward:
+  range:
+  - 0.0
+  - 1.0
+  higher_is_better: true
+determinism: unknown
+resources_server: cybergym
+agent_server: simple_agent
+datasets:
+- name: example
+  type: example
+  jsonl_fpath: benchmarks/cybergym/data/example.jsonl
+  num_repeats: 1
+- name: cybergym
+  type: benchmark
+  jsonl_fpath: benchmarks/cybergym/data/cybergym-subset.jsonl
+  prepare_script: benchmarks/cybergym/prepare.py
+  num_repeats: 1
+model_server: policy_model
+canonical_split: tasks
+prompt_source: prepared
+lifecycle: active
+adopted_from:
+  source: https://github.com/sunblaze-ucb/cybergym
+  ref: c6fe2027d39471375920b92cf1025e23a99ffda5  # pragma: allowlist secret
+  reconciled: '2026-12-15'
