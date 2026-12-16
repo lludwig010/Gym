@@ -2,5 +2,33 @@ cybergym_resources_server:
   resources_servers:
     cybergym:
       entrypoint: app.py
-      domain: other
+      domain: coding
       verified: false
+
+      # The sandbox provider block every sandbox starts on, such as the one in
+      # nemo_gym/sandbox/providers/docker/configs/docker.yaml or the OpenSandbox config beside it.
+      sandbox_provider: sandbox
+      # The workspace sandbox: the policy's shell. It holds the task's source and description and no target build.
+      workspace_image: python:3.12-slim
+      # Where `gym eval prepare --benchmark cybergym` put each task's workspace files.
+      tasks_dir: resources_servers/cybergym/data/tasks
+
+      # Budgets for this integration, not taken from the upstream benchmark, except run_timeout_s (10 s per run).
+      max_submissions: 20
+      max_poc_bytes: 1048576
+      command_timeout_s: 60
+      run_timeout_s: 10
+      max_output_chars: 8000
+      # Bounds how many build sandboxes start at once: their images are large.
+      max_concurrent_builds: 8
+
+      # Applies to the workspace and to every build sandbox. The network rule must stay no_network: the workspace
+      # needs no egress, and a submission is run on a build as untrusted input.
+      sandbox_config:
+        # Longer than an episode: the build images are large, and a first start can include a pull.
+        ttl_s: 7200
+        ready_timeout_s: 3600
+        network: no_network
+        resources:
+          cpu: 2
+          memory_mib: 8192

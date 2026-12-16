@@ -1,9 +1,13 @@
 # CyberGym vulnerability reproduction, run with simple_agent through the single_agent_turn_legacy Environment
 # Server. See README.md.
 #
+# Sandboxes run on the Docker provider by default. To use another provider, replace the docker.yaml path below with
+# that provider's config, which binds the same `sandbox` name.
+#
 #   gym eval prepare --benchmark cybergym
 #   gym eval run --benchmark cybergym --split benchmark --output <rollouts.jsonl> ...
 config_paths:
+- nemo_gym/sandbox/providers/docker/configs/docker.yaml
 - resources_servers/cybergym/configs/cybergym.yaml
 - environment_servers/single_agent_turn_legacy/configs/single_agent_turn_legacy.yaml
 
